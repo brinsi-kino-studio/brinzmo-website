@@ -1,0 +1,5 @@
+BRINZMO — première maquette du site
+1. Décompressez le ZIP.
+2. Vérifiez les fichiers localement dans un navigateur en ouvrant index.html.
+3. Pour publier sur OVH, téléversez index.html, styles.css et script.js dans le dossier racine confirmé du domaine (probablement www, à vérifier avant transfert).
+Important : les liens produits et réseaux sociaux sont des emplacements provisoires. Aucun produit ni lien affilié réel n'est intégré. La maquette ne contient pas encore de back-office, base de données, formulaires fonctionnels ni pages légales rédigées.

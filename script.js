@@ -1,0 +1,14 @@
+const translations={
+fr:{
+navBooks:"Livres",navFashion:"Mode & créations",navDigital:"Digital",navShopping:"Shopping",contact:"Contact",
+eyebrow:"UN MONDE DE DÉCOUVERTES ET D’IDÉES",heroTitle:"Découvrez quelque chose<br><em>qui vous plaît.</em>",heroText:"Explorez des livres créatifs, des designs originaux, des produits numériques et des trouvailles sélectionnées — au même endroit.",explore:"Explorer Brinzmo",heroNote:"De nouvelles idées. De belles trouvailles. Une destination.",
+introEyebrow:"BIENVENUE CHEZ BRINZMO",introTitle:"Un peu de<br><em>tout ce qu’on aime.</em>",introText:"Brinzmo réunit des créations et des découvertes intéressantes issues de plateformes partenaires. Parcourez, inspirez-vous et visitez nos partenaires pour acheter.",
+booksTitle:"Livres & histoires",booksText:"Livres de coloriage, histoires pour enfants, livres d’activités et plus encore.",discoverBooks:"Découvrir les livres ↗",fashionTitle:"Mode & créations",fashionText:"Des illustrations amusantes et des créations originales sur des produits du quotidien.",discoverDesigns:"Explorer les créations ↗",digitalTitle:"Produits numériques",digitalText:"Imprimables, planners, modèles et créations numériques utiles.",discoverDigital:"Voir les produits digitaux ↗",shoppingTitle:"Brinzmo Shopping",shoppingText:"Une sélection de produits et de belles trouvailles chez nos partenaires.",discoverShopping:"Explorer la sélection ↗",
+editEyebrow:"LA SÉLECTION BRINZMO",editTitle:"De belles trouvailles,<br><em>choisies avec soin.</em>",editText:"Brinzmo rassemble des découvertes créatives et des produits sélectionnés sur des plateformes externes. En choisissant un produit, vous pouvez être redirigé vers le site partenaire pour finaliser votre achat.",seePicks:"Voir notre sélection ↗",stayEyebrow:"RESTONS EN CONTACT",stayTitle:"Les bonnes choses<br><em>se partagent.</em>",stayText:"Suivez Brinzmo sur les réseaux sociaux pour découvrir nos nouveautés, idées créatives et sélections de produits.",footerText:"Découvrir. Créer. Acheter.",privacy:"Confidentialité",terms:"Conditions",disclosure:"Mention d’affiliation",rights:"Tous droits réservés."
+}};
+let lang="en";
+const toggle=document.getElementById("langToggle");
+toggle.addEventListener("click",()=>{lang=lang==="en"?"fr":"en";document.documentElement.lang=lang;toggle.textContent=lang==="en"?"FR":"EN";document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;if(lang==="fr"&&translations.fr[key])el.innerHTML=translations.fr[key];else if(lang==="en")location.reload()})});
+document.getElementById("menuToggle").addEventListener("click",()=>document.querySelector(".desktop-nav").classList.toggle("open"));
+document.querySelectorAll(".desktop-nav a").forEach(a=>a.addEventListener("click",()=>document.querySelector(".desktop-nav").classList.remove("open")));
+document.getElementById("year").textContent=new Date().getFullYear();
