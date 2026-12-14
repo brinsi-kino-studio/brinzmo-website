@@ -85,6 +85,11 @@ textarea{min-height:80px;resize:vertical}
       <div><h1>Designs</h1><div class="muted">Les designs publiés apparaissent en tête de la section « Designs » du site.</div></div>
       <button class="btn" id="newDesign">+ Nouveau design</button>
     </div>
+    <div class="notice" id="importBox" hidden style="margin-top:16px">
+      <b>Les designs déjà affichés sur le site ne sont pas encore dans l'admin.</b><br>
+      Importez-les une fois pour pouvoir les modifier, les masquer ou ajouter d'autres plateformes. Les images restent celles de TeePublic.
+      <div style="margin-top:10px"><button class="btn dark" id="importBtn">Importer les designs du site</button></div>
+    </div>
     <div class="list" id="designList"></div>
   </section>
 
@@ -146,6 +151,7 @@ textarea{min-height:80px;resize:vertical}
 
 <div class="toast" id="toast"></div>
 
+<script src="designs.js"></script>
 <script>
 const ALBUM_CHOICES = [
   ["graffiti","Urban Graffiti"],["christmas","Christmas"],["rock","Rock & Retro Music"],["cats","Cats"],
@@ -244,7 +250,9 @@ document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => b.close
 
 // ---------- designs ----------
 async function loadDesigns() {
-  designs = (await api("/api/admin/designs")).designs;
+  const res = await api("/api/admin/designs");
+  designs = res.designs;
+  $("#importBox").hidden = res.imported || typeof DESIGNS === "undefined";
   const list = $("#designList");
   if (!designs.length) { list.innerHTML = `<div class="card empty" style="grid-column:1/-1">Aucun design ajouté pour l'instant. Cliquez sur « + Nouveau design ».</div>`; return; }
   list.innerHTML = designs.map(d => `
@@ -271,6 +279,18 @@ $("#designList").onclick = async e => {
     if (b.dataset.toggleDesign) { await api("/api/admin/designs/" + id, { method: "PUT", body: { published: !d.published } }); toast(d.published ? "Design masqué" : "Design publié"); loadDesigns(); }
     if (b.dataset.delDesign && confirm("Supprimer définitivement « " + d.title + " » et son image ?")) { await api("/api/admin/designs/" + id, { method: "DELETE" }); toast("Design supprimé"); loadDesigns(); }
   } catch (err) { toast(err.message, true); }
+};
+
+$("#importBtn").onclick = async () => {
+  if (typeof DESIGNS === "undefined") return toast("Fichier designs.js introuvable", true);
+  const list = DESIGNS.map(([slug, img, title, tags]) => ({
+    title, image: IMG + img, albums: tags,
+    links: [{ platform: "TeePublic", url: TP + slug + "?store_id=4737531" }]
+  }));
+  $("#importBtn").disabled = true;
+  try { const r = await api("/api/admin/import", { method: "POST", body: { designs: list } }); toast(r.added + " designs importés"); await loadDesigns(); }
+  catch (err) { toast(err.message, true); }
+  $("#importBtn").disabled = false;
 };
 
 function linkRow(l = { platform: "TeePublic", url: "" }) {

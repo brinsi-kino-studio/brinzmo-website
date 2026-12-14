@@ -63,6 +63,7 @@ async function ensureSchema(env) {
       sort INTEGER DEFAULT 0,
       created_at TEXT DEFAULT (datetime('now'))
     )`),
+    env.DB.prepare(`CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT)`),
   ]);
   schemaReady = true;
 }
@@ -106,7 +107,13 @@ function cleanAlbums(albums) {
   return (Array.isArray(albums) ? albums : []).map(a => String(a).slice(0, 40).trim()).filter(Boolean);
 }
 
-function mediaUrl(key) { return key ? "/media/" + key : ""; }
+function isExternal(key) { return /^https?:\/\//i.test(key || ""); }
+function mediaUrl(key) { return !key ? "" : isExternal(key) ? key : "/media/" + key; }
+async function deleteMedia(env, key) { if (key && !isExternal(key)) await env.MEDIA.delete(key); }
+async function getSetting(env, key) {
+  const r = await env.DB.prepare("SELECT value FROM settings WHERE key = ?").bind(key).first();
+  return r ? r.value : null;
+}
 
 function designOut(r) {
   return {
@@ -138,7 +145,8 @@ async function handleApi(request, env, url) {
   if (path === "/api/public" && method === "GET") {
     const d = await env.DB.prepare("SELECT * FROM designs WHERE published = 1 ORDER BY sort DESC, id DESC").all();
     const a = await env.DB.prepare("SELECT * FROM ads WHERE active = 1 ORDER BY sort DESC, id DESC").all();
-    return new Response(JSON.stringify({ designs: d.results.map(designOut), ads: a.results.map(adOut) }), {
+    const imported = (await getSetting(env, "static_imported")) === "1";
+    return new Response(JSON.stringify({ imported, designs: d.results.map(designOut), ads: a.results.map(adOut) }), {
       headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=60" },
     });
   }
@@ -169,13 +177,34 @@ async function handleApi(request, env, url) {
     return json({ key, url: mediaUrl(key), type: type.startsWith("video/") ? "video" : "image" });
   }
 
+  // One-time import of the designs that were hard-coded in designs.js
+  if (path === "/api/admin/import" && method === "POST") {
+    const b = await request.json();
+    const list = Array.isArray(b.designs) ? b.designs.slice(0, 1000) : [];
+    const existing = new Set((await env.DB.prepare("SELECT image_key FROM designs").all()).results.map(r => r.image_key));
+    const stmts = [];
+    // inserted from last to first so the first design of the list ends up on top
+    for (const d of list.slice().reverse()) {
+      const img = String(d.image || "");
+      if (!String(d.title || "").trim() || !isExternal(img) || existing.has(img)) continue;
+      existing.add(img);
+      stmts.push(env.DB.prepare(
+        "INSERT INTO designs (title, description, image_key, albums, links, published, sort) VALUES (?,?,?,?,?,1,0)"
+      ).bind(String(d.title).trim().slice(0, 200), "", img, JSON.stringify(cleanAlbums(d.albums)), JSON.stringify(cleanLinks(d.links))));
+    }
+    for (let i = 0; i < stmts.length; i += 50) await env.DB.batch(stmts.slice(i, i + 50));
+    await env.DB.prepare("INSERT INTO settings (key, value) VALUES ('static_imported','1') ON CONFLICT(key) DO UPDATE SET value='1'").run();
+    return json({ ok: true, added: stmts.length });
+  }
+
   // Designs
   const designMatch = path.match(/^\/api\/admin\/designs(?:\/(\d+))?$/);
   if (designMatch) {
     const id = designMatch[1] ? Number(designMatch[1]) : null;
     if (!id && method === "GET") {
       const r = await env.DB.prepare("SELECT * FROM designs ORDER BY sort DESC, id DESC").all();
-      return json({ designs: r.results.map(designOut) });
+      const imported = (await getSetting(env, "static_imported")) === "1";
+      return json({ imported, designs: r.results.map(designOut) });
     }
     if (!id && method === "POST") {
       const b = await request.json();
@@ -205,13 +234,13 @@ async function handleApi(request, env, url) {
       const r = await env.DB.prepare(
         "UPDATE designs SET title=?, description=?, image_key=?, albums=?, links=?, published=?, sort=? WHERE id=? RETURNING *"
       ).bind(merged.title, merged.description, merged.image_key, merged.albums, merged.links, merged.published, merged.sort, id).first();
-      if (old.image_key && old.image_key !== merged.image_key) await env.MEDIA.delete(old.image_key);
+      if (old.image_key && old.image_key !== merged.image_key) await deleteMedia(env, old.image_key);
       return json({ design: designOut(r) });
     }
     if (id && method === "DELETE") {
       const old = await env.DB.prepare("SELECT image_key FROM designs WHERE id = ?").bind(id).first();
       await env.DB.prepare("DELETE FROM designs WHERE id = ?").bind(id).run();
-      if (old && old.image_key) await env.MEDIA.delete(old.image_key);
+      if (old && old.image_key) await deleteMedia(env, old.image_key);
       return json({ ok: true });
     }
   }
@@ -250,13 +279,13 @@ async function handleApi(request, env, url) {
       const r = await env.DB.prepare(
         "UPDATE ads SET title=?, text=?, media_key=?, media_type=?, link_url=?, button_label=?, active=?, sort=? WHERE id=? RETURNING *"
       ).bind(v.title, v.text, v.media_key, v.media_type, v.link_url, v.button_label, v.active, v.sort, id).first();
-      if (old.media_key && old.media_key !== v.media_key) await env.MEDIA.delete(old.media_key);
+      if (old.media_key && old.media_key !== v.media_key) await deleteMedia(env, old.media_key);
       return json({ ad: adOut(r) });
     }
     if (id && method === "DELETE") {
       const old = await env.DB.prepare("SELECT media_key FROM ads WHERE id = ?").bind(id).first();
       await env.DB.prepare("DELETE FROM ads WHERE id = ?").bind(id).run();
-      if (old && old.media_key) await env.MEDIA.delete(old.media_key);
+      if (old && old.media_key) await deleteMedia(env, old.media_key);
       return json({ ok: true });
     }
   }

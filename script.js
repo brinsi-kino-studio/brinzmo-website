@@ -84,8 +84,8 @@ function applyFilter() {
     d.style.display = currentFilter === "all" || d.dataset.tags.split(" ").includes(currentFilter) ? "" : "none";
   });
 }
-function renderDesigns(extra) {
-  grid.innerHTML = (extra || []).map(dynamicCard).join("") + DESIGNS.map(staticCard).join("");
+function renderDesigns(extra, onlyExtra) {
+  grid.innerHTML = (extra || []).map(dynamicCard).join("") + (onlyExtra ? "" : DESIGNS.map(staticCard).join(""));
   applyFilter();
   if (lang === "fr") applyLang("fr");
 }
@@ -122,7 +122,8 @@ function renderAds(ads) {
 if (location.protocol.startsWith("http")) {
   fetch("/api/public").then(r => r.ok ? r.json() : null).then(data => {
     if (!data) return;
-    if (grid && data.designs && data.designs.length) renderDesigns(data.designs);
+    if (grid && data.imported) renderDesigns(data.designs || [], true);
+    else if (grid && data.designs && data.designs.length) renderDesigns(data.designs);
     if (data.ads) renderAds(data.ads);
   }).catch(() => {});
 }
