@@ -14,7 +14,7 @@ const translations = {
     soon: "Bientôt disponible",
     designsEyebrow: "CRÉATIONS ORIGINALES", designsTitle: "Portez quelque chose<br><em>qui a du caractère.</em>",
     designsText: "T-shirts, sweats, stickers et plus — imprimés à la demande et expédiés par notre partenaire TeePublic.",
-    fAll: "Tout", fGraffiti: "Graffiti urbain", fChristmas: "Noël", fRock: "Rock & musique rétro", fCats: "Chats", fInk: "Tatouages & roses", fWild: "Tatouages sauvages", fFunny: "Citations drôles", fCosmic: "Petits amis cosmiques",
+    promoEyebrow: "PROMOTIONS & NOUVEAUTÉS", promoTitle: "À ne pas <em>manquer.</em>", fAll: "Tout", fGraffiti: "Graffiti urbain", fChristmas: "Noël", fRock: "Rock & musique rétro", fCats: "Chats", fInk: "Tatouages & roses", fWild: "Tatouages sauvages", fFunny: "Citations drôles", fCosmic: "Petits amis cosmiques",
     fullAlbum: "Voir cet album sur TeePublic <span>↗</span>",
     fullStore: "Voir toute la boutique TeePublic <span>↗</span>", buy: "Acheter sur TeePublic ↗",
     editEyebrow: "LA SÉLECTION BRINZMO", editTitle: "De belles trouvailles,<br><em>choisies avec soin.</em>",
@@ -51,9 +51,10 @@ nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => nav.cla
 // --- Designs grid ---
 const grid = document.getElementById("designGrid");
 const storeLink = document.getElementById("storeLink");
-if (grid && typeof DESIGNS !== "undefined") {
-  if (storeLink) storeLink.href = STORE_URL;
-  grid.innerHTML = DESIGNS.map(([slug, img, title, tags]) => `
+let currentFilter = "all";
+function escHtml(v) { return String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function staticCard([slug, img, title, tags]) {
+  return `
     <article class="design" data-tags="${tags.join(" ")}">
       <a class="design-img" href="${TP + slug}?store_id=4737531" target="_blank" rel="noopener" aria-label="${title}">
         <img src="${IMG + img}" alt="${title} — Brinzmo design" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'ph',textContent:'✳'}))">
@@ -62,18 +63,68 @@ if (grid && typeof DESIGNS !== "undefined") {
         <h3>${title}</h3>
         <a class="buy" href="${TP + slug}?store_id=4737531" target="_blank" rel="noopener" data-i18n="buy">Buy on TeePublic ↗</a>
       </div>
-    </article>`).join("");
+    </article>`;
+}
+function dynamicCard(d) {
+  const links = (d.links || []).filter(l => /^https?:\/\//i.test(l.url));
+  const main = links[0] ? links[0].url : "#designs";
+  return `
+    <article class="design" data-tags="${escHtml((d.albums || []).join(" "))}">
+      <a class="design-img" href="${escHtml(main)}" target="_blank" rel="noopener" aria-label="${escHtml(d.title)}">
+        ${d.image ? `<img src="${escHtml(d.image)}" alt="${escHtml(d.title)} — Brinzmo design" loading="lazy">` : `<span class="ph">✳</span>`}
+      </a>
+      <div class="design-body">
+        <h3>${escHtml(d.title)}</h3>
+        <div class="buy-row">${links.map(l => `<a class="buy" href="${escHtml(l.url)}" target="_blank" rel="noopener">${escHtml(l.platform)} ↗</a>`).join("")}</div>
+      </div>
+    </article>`;
+}
+function applyFilter() {
+  grid.querySelectorAll(".design").forEach(d => {
+    d.style.display = currentFilter === "all" || d.dataset.tags.split(" ").includes(currentFilter) ? "" : "none";
+  });
+}
+function renderDesigns(extra) {
+  grid.innerHTML = (extra || []).map(dynamicCard).join("") + DESIGNS.map(staticCard).join("");
+  applyFilter();
+  if (lang === "fr") applyLang("fr");
+}
+if (grid && typeof DESIGNS !== "undefined") {
+  if (storeLink) storeLink.href = STORE_URL;
+  renderDesigns([]);
   document.getElementById("filters").addEventListener("click", e => {
     const btn = e.target.closest(".chip");
     if (!btn) return;
     document.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c === btn));
-    const f = btn.dataset.filter;
+    currentFilter = btn.dataset.filter;
     const albumLink = document.getElementById("albumLink");
-    if (albumLink) { albumLink.hidden = f === "all" || !ALBUMS[f]; if (ALBUMS[f]) albumLink.href = ALBUMS[f]; }
-    grid.querySelectorAll(".design").forEach(d => {
-      d.style.display = f === "all" || d.dataset.tags.split(" ").includes(f) ? "" : "none";
-    });
+    if (albumLink) { albumLink.hidden = currentFilter === "all" || !ALBUMS[currentFilter]; if (ALBUMS[currentFilter]) albumLink.href = ALBUMS[currentFilter]; }
+    applyFilter();
   });
+}
+
+// --- Promotions (ads managed in admin.html) ---
+function renderAds(ads) {
+  const section = document.getElementById("promos");
+  const track = document.getElementById("promoTrack");
+  if (!section || !track || !ads.length) return;
+  track.innerHTML = ads.map(a => {
+    const media = !a.media ? "" : a.media_type === "video"
+      ? `<video src="${escHtml(a.media)}" muted loop autoplay playsinline preload="metadata"></video>`
+      : `<img src="${escHtml(a.media)}" alt="${escHtml(a.title)}" loading="lazy">`;
+    const btn = a.link_url ? `<a class="button button-color promo-btn" href="${escHtml(a.link_url)}" ${a.link_url.startsWith("#") ? "" : 'target="_blank" rel="noopener"'}>${escHtml(a.button_label || "Discover")} ↗</a>` : "";
+    return `<article class="promo"><div class="promo-media">${media}</div><div class="promo-body"><h3>${escHtml(a.title)}</h3>${a.text ? `<p>${escHtml(a.text)}</p>` : ""}${btn}</div></article>`;
+  }).join("");
+  section.hidden = false;
+}
+
+// --- Content added from the admin space (Cloudflare) ---
+if (location.protocol.startsWith("http")) {
+  fetch("/api/public").then(r => r.ok ? r.json() : null).then(data => {
+    if (!data) return;
+    if (grid && data.designs && data.designs.length) renderDesigns(data.designs);
+    if (data.ads) renderAds(data.ads);
+  }).catch(() => {});
 }
 
 // --- Start ---

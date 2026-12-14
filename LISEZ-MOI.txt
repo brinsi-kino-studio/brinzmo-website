@@ -1,18 +1,39 @@
-BRINZMO — site vitrine (version 2)
+BRINZMO — site vitrine + espace admin (version 7, Cloudflare Workers + GitHub)
+===========================================================================
 
-Fichiers à publier (tous ensemble, à la racine du site) :
+Votre site est un "Worker" Cloudflare relié au dépôt GitHub
+brinsi-kino-studio/brinzmo-website. Chaque envoi sur GitHub republie le site.
+
+FICHIERS À METTRE À LA RACINE DU DÉPÔT GITHUB (tous)
   index.html, styles.css, script.js, designs.js, favicon.svg,
-  privacy.html, terms.html, disclosure.html
+  privacy.html, terms.html, disclosure.html, admin.html,
+  worker.js        -> la partie serveur (admin, base de données, images, vidéos)
+  wrangler.jsonc   -> la configuration Cloudflare
+  .assetsignore    -> empêche worker.js et la configuration d'être visibles en ligne
+  LISEZ-MOI.txt
 
-Publier sur Cloudflare Pages :
-  Workers & Pages > votre projet > Create deployment > glisser le dossier.
-  (Ou, si le projet est relié à GitHub : remplacer les fichiers dans le dépôt puis commit.)
+ÉTAPES (une seule fois)
+  1. Activer R2 sur le compte Cloudflare :
+     menu R2 Object Storage > activer l'offre gratuite
+     (Cloudflare peut demander une carte, même pour l'offre gratuite).
+  2. Mettre le mot de passe admin :
+     Workers & Pages > brinzmo-website > Settings > Variables and Secrets > Add
+       Type : Secret   Name : ADMIN_PASSWORD   Value : votre mot de passe (long)
+  3. Envoyer les fichiers sur GitHub :
+     github.com/brinsi-kino-studio/brinzmo-website > Add file > Upload files
+     > glisser TOUS les fichiers de ce dossier > Commit changes.
+     Au déploiement, Cloudflare crée tout seul la base D1 "brinzmo-db"
+     et le stockage R2 "brinzmo-media".
+  4. Attendre 1 à 2 minutes (onglet Deployments : "Success"),
+     puis ouvrir https://brinzmo.com/admin
 
-Ajouter un design TeePublic :
-  Ouvrir designs.js, copier une ligne, changer l'identifiant, l'image, le titre et les tags
-  (christmas, rock, cats, ink, wild, funny, cosmic — comme les albums TeePublic).
+SI LE DÉPLOIEMENT ÉCHOUE
+  Ouvrir le déploiement en erreur dans Cloudflare > "View build" et envoyer
+  une capture des dernières lignes du journal.
 
-À compléter :
-  - Liens Instagram / Facebook / TikTok (section "Stay in the loop" de index.html).
-  - Livres (Lulu / Payhip), produits digitaux et shopping : marqués "Coming soon".
-  - Relire les pages Privacy / Terms / Disclosure.
+UTILISATION
+  Designs : + Nouveau design > image, titre, albums, liens de vente
+            (TeePublic, Redbubble, Spreadshirt, Amazon, Etsy, Lulu, Payhip, autre…).
+  Publicités : + Nouvelle publicité > image ou vidéo courte (MP4, max 95 Mo),
+            titre, texte, lien et bouton. Affichées dans la section « Promotions ».
+  Les 60 designs déjà en place restent dans designs.js.

@@ -1,0 +1,18 @@
+{
+  // Configuration Cloudflare du site Brinzmo (Worker + fichiers statiques)
+  "name": "brinzmo-website",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS"
+  },
+  // Créés automatiquement au premier déploiement s'ils n'existent pas
+  "d1_databases": [
+    { "binding": "DB", "database_name": "brinzmo-db" }
+  ],
+  "r2_buckets": [
+    { "binding": "MEDIA", "bucket_name": "brinzmo-media" }
+  ],
+  "observability": { "enabled": true }
+}

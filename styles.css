@@ -9,3 +9,10 @@
 .designs-more{text-align:center;margin-top:34px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.designs-more [hidden]{display:none}
 .legal{max-width:760px;margin:0 auto;padding:60px 7% 80px;line-height:1.8;color:#3d3933;font-size:15px}.legal h1{font:800 clamp(34px,5vw,52px)/1.05 Manrope,sans-serif;letter-spacing:-2px;color:var(--ink)}.legal h2{font:800 20px Manrope,sans-serif;margin-top:34px;color:var(--ink)}.legal a{color:#e05a34;text-decoration:underline}
 @media(max-width:800px){.designs-head{grid-template-columns:1fr}.design-grid{grid-template-columns:repeat(2,1fr);gap:12px}}
+.buy-row{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px}.buy-row .buy{margin-top:0}
+.promos{padding-top:40px;padding-bottom:10px}.promos-head h2{margin:.2em 0 .6em}
+.promo-track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.promo{flex:0 0 300px;scroll-snap-align:start;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 8px 22px #63452b18;display:flex;flex-direction:column}
+.promo-media{aspect-ratio:4/5;background:#f1e9dd;overflow:hidden}.promo-media img,.promo-media video{width:100%;height:100%;object-fit:cover;display:block}
+.promo-body{padding:16px 18px 20px;display:flex;flex-direction:column;gap:10px}.promo-body h3{margin:0;font:800 19px/1.25 Manrope,sans-serif;letter-spacing:-.4px}.promo-body p{margin:0;color:#69645d;line-height:1.6;font-size:14px}.promo-btn{align-self:flex-start}
+@media(max-width:800px){.promo{flex-basis:78%}}
