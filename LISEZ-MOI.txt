@@ -1,5 +1,18 @@
-BRINZMO — première maquette du site
-1. Décompressez le ZIP.
-2. Vérifiez les fichiers localement dans un navigateur en ouvrant index.html.
-3. Pour publier sur OVH, téléversez index.html, styles.css et script.js dans le dossier racine confirmé du domaine (probablement www, à vérifier avant transfert).
-Important : les liens produits et réseaux sociaux sont des emplacements provisoires. Aucun produit ni lien affilié réel n'est intégré. La maquette ne contient pas encore de back-office, base de données, formulaires fonctionnels ni pages légales rédigées.
+BRINZMO — site vitrine (version 2)
+
+Fichiers à publier (tous ensemble, à la racine du site) :
+  index.html, styles.css, script.js, designs.js, favicon.svg,
+  privacy.html, terms.html, disclosure.html
+
+Publier sur Cloudflare Pages :
+  Workers & Pages > votre projet > Create deployment > glisser le dossier.
+  (Ou, si le projet est relié à GitHub : remplacer les fichiers dans le dépôt puis commit.)
+
+Ajouter un design TeePublic :
+  Ouvrir designs.js, copier une ligne, changer l'identifiant, l'image, le titre et les tags
+  (christmas, rock, cats, ink, wild, funny, cosmic — comme les albums TeePublic).
+
+À compléter :
+  - Liens Instagram / Facebook / TikTok (section "Stay in the loop" de index.html).
+  - Livres (Lulu / Payhip), produits digitaux et shopping : marqués "Coming soon".
+  - Relire les pages Privacy / Terms / Disclosure.
