@@ -93,6 +93,11 @@ async function isAdmin(request, env) {
   return diff === 0;
 }
 
+function decodeEntities(t) {
+  return String(t || "").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;|&#x27;/g, "'")
+    .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n))).trim();
+}
+
 function safeArray(text) {
   try { const v = JSON.parse(text || "[]"); return Array.isArray(v) ? v : []; } catch { return []; }
 }
@@ -175,6 +180,46 @@ async function handleApi(request, env, url) {
     const key = `${folder}/${Date.now()}-${crypto.randomUUID().slice(0, 8)}.${ext}`;
     await env.MEDIA.put(key, file.stream(), { httpMetadata: { contentType: type } });
     return json({ key, url: mediaUrl(key), type: type.startsWith("video/") ? "video" : "image" });
+  }
+
+  // Read title + image from a product page (TeePublic, Redbubble, ...)
+  if (path === "/api/admin/fetch-meta" && method === "POST") {
+    const b = await request.json().catch(() => ({}));
+    let target;
+    try { target = new URL(String(b.url || "").trim()); } catch { return json({ error: "Lien invalide" }, 400); }
+    if (!/^https?:$/.test(target.protocol)) return json({ error: "Le lien doit commencer par https://" }, 400);
+    let res;
+    try {
+      res = await fetch(target.toString(), {
+        redirect: "follow",
+        headers: {
+          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+          "accept": "text/html,application/xhtml+xml",
+          "accept-language": "en-US,en;q=0.9",
+        },
+        cf: { cacheTtl: 0 },
+      });
+    } catch (e) { return json({ error: "Impossible de joindre la page" }, 502); }
+    if (!res.ok) return json({ error: `La plateforme a refusé la lecture de la page (code ${res.status}). Remplissez à la main.` }, 502);
+    const html = (await res.text()).slice(0, 600000);
+    const meta = name => {
+      const re1 = new RegExp(`<meta[^>]+(?:property|name)=["']${name}["'][^>]*content=["']([^"']+)["']`, "i");
+      const re2 = new RegExp(`<meta[^>]+content=["']([^"']+)["'][^>]*(?:property|name)=["']${name}["']`, "i");
+      const m = html.match(re1) || html.match(re2);
+      return m ? decodeEntities(m[1]) : "";
+    };
+    let title = meta("og:title") || meta("twitter:title") || decodeEntities((html.match(/<title[^>]*>([^<]+)<\/title>/i) || [])[1] || "");
+    title = title.replace(/\s*[|–-]\s*(TeePublic|Redbubble|Spreadshirt|Society6|Zazzle|Amazon\.?\w*|Etsy).*$/i, "")
+                 .replace(/\s+(T-Shirt|Tee|Shirt)$/i, "").trim();
+    let image = meta("og:image") || meta("twitter:image") || "";
+    if (image && image.startsWith("//")) image = "https:" + image;
+    if (image && !/^https?:\/\//i.test(image)) { try { image = new URL(image, target).toString(); } catch { image = ""; } }
+    const host = target.hostname.replace(/^www\./, "");
+    const platforms = { "teepublic.com": "TeePublic", "redbubble.com": "Redbubble", "spreadshirt": "Spreadshirt", "society6.com": "Society6",
+      "zazzle": "Zazzle", "amazon.": "Amazon", "etsy.com": "Etsy", "lulu.com": "Lulu", "payhip.com": "Payhip" };
+    const platform = Object.entries(platforms).find(([k]) => host.includes(k))?.[1] || "Autre";
+    if (!title && !image) return json({ error: "Aucune information trouvée sur cette page. Remplissez à la main." }, 422);
+    return json({ title: title.slice(0, 200), image, platform, url: target.toString() });
   }
 
   // One-time import of the designs that were hard-coded in designs.js

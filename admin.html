@@ -106,6 +106,10 @@ textarea{min-height:80px;resize:vertical}
 <div class="modal" id="designModal"><div class="card">
   <div class="row" style="justify-content:space-between"><h2 id="designFormTitle">Nouveau design</h2><button class="btn ghost" data-close>✕</button></div>
   <form id="designForm">
+    <div class="notice" style="margin:14px 0 4px">
+      <b>Remplissage rapide :</b> collez le lien du design sur TeePublic (ou une autre plateforme), puis « Récupérer ».
+      <div class="row" style="margin-top:8px;flex-wrap:nowrap"><input type="url" id="dFetchUrl" placeholder="https://www.teepublic.com/t-shirt/…"><button type="button" class="btn dark" id="dFetch">Récupérer</button></div>
+    </div>
     <label>Image du design (PNG, JPG ou WebP)</label>
     <input type="file" id="dFile" accept="image/*">
     <div class="progress" id="dProg"><i></i></div>
@@ -306,6 +310,7 @@ function openDesign(d) {
   editingDesign = d || null;
   $("#designFormTitle").textContent = d ? "Modifier le design" : "Nouveau design";
   $("#dTitle").value = d ? d.title : ""; $("#dDesc").value = d ? d.description : "";
+  $("#dFetchUrl").value = "";
   $("#dSort").value = d ? d.sort : 0; $("#dPub").checked = d ? d.published : true; $("#dFile").value = "";
   dMedia = { key: d ? d.image_key : "" }; showPreview($("#dPreview"), d ? d.image : "", "image");
   $("#dAlbums").innerHTML = ALBUM_CHOICES.map(([k, n]) => `<label><input type="checkbox" value="${k}" ${d && d.albums.includes(k) ? "checked" : ""}> ${n}</label>`).join("");
@@ -313,6 +318,24 @@ function openDesign(d) {
   $("#designModal").classList.add("open");
 }
 $("#newDesign").onclick = () => openDesign(null);
+$("#dFetch").onclick = async () => {
+  const url = $("#dFetchUrl").value.trim();
+  if (!/^https?:\/\//i.test(url)) return toast("Collez un lien qui commence par https://", true);
+  $("#dFetch").disabled = true; $("#dFetch").textContent = "…";
+  try {
+    const m = await api("/api/admin/fetch-meta", { method: "POST", body: { url } });
+    if (m.title) $("#dTitle").value = m.title;
+    if (m.image) { dMedia = { key: m.image }; showPreview($("#dPreview"), m.image, "image"); $("#dFile").value = ""; }
+    const rows = [...document.querySelectorAll("#dLinks .link-row")];
+    const same = rows.find(r => r.querySelector("select").value === m.platform);
+    const empty = rows.find(r => !r.querySelector("input").value.trim());
+    const row = same || empty;
+    if (row) { row.querySelector("select").value = m.platform; row.querySelector("input").value = m.url; }
+    else linkRow({ platform: m.platform, url: m.url });
+    toast(m.image ? "Informations récupérées ✔" : "Titre récupéré, ajoutez l'image à la main");
+  } catch (err) { toast(err.message, true); }
+  $("#dFetch").disabled = false; $("#dFetch").textContent = "Récupérer";
+};
 $("#dFile").onchange = async e => {
   const f = e.target.files[0]; if (!f) return;
   showPreview($("#dPreview"), URL.createObjectURL(f), "image");
