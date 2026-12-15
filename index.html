@@ -2,87 +2,177 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Discover books, creative designs, digital products and curated shopping finds at Brinzmo.">
-  <meta name="theme-color" content="#fff8ef">
-  <title>Brinzmo — Discover. Create. Shop.</title>
+  <title>Brinzmo — Graffiti cats, rock &amp; tattoo art on tees, hoodies &amp; mugs</title>
+  <meta name="description" content="Original Brinzmo designs — graffiti cats, rock Christmas, tattoo art and funny quotes — on t-shirts, hoodies, kids tees, mugs and stickers. Printed and shipped by TeePublic.">
+  <meta name="theme-color" content="#fbf6ee">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <meta property="og:title" content="Brinzmo — Discover. Create. Shop.">
-  <meta property="og:description" content="Original t-shirt designs, books and creative finds by Brinzmo.">
+  <meta property="og:title" content="Brinzmo — Original designs on tees, hoodies & mugs">
+  <meta property="og:description" content="Graffiti cats, rock Christmas, tattoo art and funny quotes on everyday products.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://brinzmo.com/">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="shop.css">
 </head>
 <body>
-<header class="site-header">
-  <a class="logo" href="#" aria-label="Brinzmo home"><span class="logo-mark">B</span>brinzmo<span class="dot">.</span></a>
-  <nav class="desktop-nav">
-    <a href="#books" data-i18n="navBooks">Books</a><a href="#designs" data-i18n="navFashion">Fashion & Designs</a>
-    <a href="#digital" data-i18n="navDigital">Digital</a><a href="#shopping" data-i18n="navShopping">Shopping</a>
+<div class="announce"><span data-i18n="announce">✦ Printed on demand &amp; shipped by our partner TeePublic — secure checkout ✦</span></div>
+
+<header class="header">
+  <a class="logo" href="#top" aria-label="Brinzmo home"><span class="logo-mark">B</span>brinzmo<span class="dot">.</span></a>
+  <nav class="nav" id="nav">
+    <a href="#shop" data-product-link="tee" data-i18n="pTee">T-Shirts</a>
+    <a href="#shop" data-product-link="hoodie" data-i18n="pHoodie">Hoodies</a>
+    <a href="#shop" data-product-link="kids" data-i18n="pKids">Kids</a>
+    <a href="#shop" data-product-link="mug" data-i18n="pMug">Mugs</a>
+    <a href="#shop" data-product-link="sticker" data-i18n="pSticker">Stickers</a>
   </nav>
   <div class="header-actions">
-    <button class="lang-switch" id="langToggle" aria-label="Switch language">FR</button>
-    <a class="contact-link" href="#contact" data-i18n="contact">Contact</a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    <button class="lang" id="langToggle" aria-label="Switch language">FR</button>
+    <a class="btn btn-dark btn-sm hide-sm" id="headerStore" href="https://www.teepublic.com/user/brinzmo" target="_blank" rel="noopener" data-i18n="shopStore">Shop on TeePublic ↗</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
   </div>
 </header>
-<main>
-<section class="hero">
-  <div class="hero-copy">
-    <span class="eyebrow" data-i18n="eyebrow">A WORLD OF FINDS & IDEAS</span>
-    <h1 data-i18n="heroTitle">Discover something<br><em>you’ll love.</em></h1>
-    <p data-i18n="heroText">Explore creative books, original designs, digital finds and hand-picked products — all in one place.</p>
-    <a class="button button-dark" href="#explore" data-i18n="explore">Explore Brinzmo <span>↗</span></a>
-    <div class="hero-note"><span class="spark">✳</span><span data-i18n="heroNote">Fresh ideas. Great finds. One destination.</span></div>
-  </div>
-  <div class="hero-art" aria-label="Colorful abstract decorative shapes">
-    <div class="sun"></div><div class="blob blob-orange"></div><div class="blob blob-pink"></div>
-    <div class="blob blob-blue"></div><div class="blob blob-green"></div>
-    <div class="art-card card-one"><span>✿</span><b>GOOD<br>THINGS</b></div>
-    <div class="art-card card-two"><span>✦</span><b>MADE TO<br>DISCOVER</b></div>
-    <div class="art-sticker">HELLO<br>BRINZMO!</div>
-  </div>
-</section>
-<section class="ticker"><span>DISCOVER ✳ CREATE ✳ SHOP ✳ DISCOVER ✳ CREATE ✳ SHOP ✳</span></section>
-<section class="section intro" id="explore">
-  <div><span class="eyebrow" data-i18n="introEyebrow">WELCOME TO BRINZMO</span><h2 data-i18n="introTitle">A little bit of<br><em>everything good.</em></h2></div>
-  <p data-i18n="introText">Brinzmo brings together creative work and interesting finds from trusted shopping destinations. Browse, get inspired and visit our partners to shop.</p>
-</section>
-<section class="section categories">
-  <article class="category cat-books" id="books"><div class="cat-icon">📚</div><span class="cat-number">01 / CREATE</span><h3 data-i18n="booksTitle">Books & Stories</h3><p data-i18n="booksText">Coloring books, children's stories, activity books and more.</p><span class="text-link soon" data-i18n="soon">Coming soon</span></article>
-  <article class="category cat-fashion" id="fashion"><div class="cat-icon">✺</div><span class="cat-number">02 / WEAR</span><h3 data-i18n="fashionTitle">Fashion & Designs</h3><p data-i18n="fashionText">Fun illustrations and creative designs on everyday products.</p><a href="#designs" class="text-link" data-i18n="discoverDesigns">Explore designs ↗</a></article>
-  <article class="category cat-digital" id="digital"><div class="cat-icon">▧</div><span class="cat-number">03 / DOWNLOAD</span><h3 data-i18n="digitalTitle">Digital Products</h3><p data-i18n="digitalText">Printables, planners, templates and useful digital creations.</p><span class="text-link soon" data-i18n="soon">Coming soon</span></article>
-  <article class="category cat-shopping" id="shopping"><div class="cat-icon">🛍️</div><span class="cat-number">04 / FIND</span><h3 data-i18n="shoppingTitle">Brinzmo Shopping</h3><p data-i18n="shoppingText">Curated products and interesting finds from our shopping partners.</p><span class="text-link soon" data-i18n="soon">Coming soon</span></article>
-</section>
-<section class="section promos" id="promos" hidden>
-  <div class="promos-head"><span class="eyebrow" data-i18n="promoEyebrow">PROMOTIONS &amp; NEWS</span><h2 data-i18n="promoTitle">Don’t miss <em>this.</em></h2></div>
-  <div class="promo-track" id="promoTrack"></div>
-</section>
-<section class="section designs" id="designs">
-  <div class="designs-head">
-    <div><span class="eyebrow" data-i18n="designsEyebrow">ORIGINAL DESIGNS</span><h2 data-i18n="designsTitle">Wear something<br><em>with character.</em></h2></div>
-    <p data-i18n="designsText">T-shirts, hoodies, stickers and more — printed on demand and shipped by our partner TeePublic.</p>
-  </div>
-  <div class="filters" id="filters">
-    <button class="chip active" data-filter="all" data-i18n="fAll">All</button>
-    <button class="chip" data-filter="graffiti" data-i18n="fGraffiti">Urban Graffiti</button>
-    <button class="chip" data-filter="christmas" data-i18n="fChristmas">Christmas</button>
-    <button class="chip" data-filter="rock" data-i18n="fRock">Rock &amp; Retro Music</button>
-    <button class="chip" data-filter="cats" data-i18n="fCats">Cats</button>
-    <button class="chip" data-filter="ink" data-i18n="fInk">Ink &amp; Roses</button>
-    <button class="chip" data-filter="wild" data-i18n="fWild">Wild Ink</button>
-    <button class="chip" data-filter="funny" data-i18n="fFunny">Funny Quotes</button>
-    <button class="chip" data-filter="cosmic" data-i18n="fCosmic">Little Cosmic Friends</button>
-  </div>
-  <div class="design-grid" id="designGrid"></div>
-  <div class="designs-more"><a class="button button-dark" id="albumLink" href="https://www.teepublic.com/user/brinzmo/albums?album=553338-christmas" target="_blank" rel="noopener" hidden data-i18n="fullAlbum">See this album on TeePublic <span>↗</span></a> <a class="button button-dark" id="storeLink" href="https://www.teepublic.com/user/brinzmo" target="_blank" rel="noopener" data-i18n="fullStore">See the full store on TeePublic <span>↗</span></a></div>
-</section>
-<section class="feature section">
-  <div class="feature-art"><div class="feature-circle">✦</div><div class="feature-label">THE BRINZMO<br>EDIT</div><div class="feature-scribble">nice<br>things!</div></div>
-  <div class="feature-copy"><span class="eyebrow" data-i18n="editEyebrow">THE BRINZMO EDIT</span><h2 data-i18n="editTitle">Good finds,<br><em>chosen with care.</em></h2><p data-i18n="editText">We bring together creative discoveries and selected products from external platforms. When you choose a product, you may be redirected to a partner website to complete your purchase.</p><a href="#designs" class="button button-color" data-i18n="seePicks">See our designs ↗</a></div>
-</section>
-<section class="newsletter section"><div><span class="eyebrow" data-i18n="stayEyebrow">STAY IN THE LOOP</span><h2 data-i18n="stayTitle">Good things are<br><em>worth sharing.</em></h2></div><p data-i18n="stayText">Follow Brinzmo on social media for new discoveries, creative ideas and product highlights.</p><div class="socials"><a href="#" aria-label="Instagram">◎ Instagram</a><a href="#" aria-label="Facebook">f Facebook</a><a href="#" aria-label="TikTok">♪ TikTok</a></div></section>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow" data-i18n="heroEyebrow">ORIGINAL ART · READY TO WEAR</span>
+      <h1 data-i18n="heroTitle">Wear art with<br><em>attitude.</em></h1>
+      <p data-i18n="heroText">Graffiti cats, rock Christmas, tattoo art and funny quotes — original Brinzmo designs on t-shirts, hoodies, kids tees, mugs and stickers.</p>
+      <div class="hero-cta">
+        <a class="btn btn-orange" href="#shop" data-i18n="heroCta">Shop the collection ↓</a>
+        <a class="btn btn-ghost" href="#new" data-i18n="heroCta2">New drops</a>
+      </div>
+      <ul class="hero-points">
+        <li data-i18n="point1">Sizes for adults &amp; kids</li>
+        <li data-i18n="point2">Many colors &amp; products</li>
+        <li data-i18n="point3">Delivered to your door</li>
+      </ul>
+    </div>
+    <div class="hero-visual" id="heroVisual" aria-label="Brinzmo designs on products">
+      <figure class="hv hv-main"><img alt="" id="hv1"><figcaption data-i18n="pTee">T-Shirts</figcaption></figure>
+      <figure class="hv hv-a"><img alt="" id="hv2"><figcaption data-i18n="pHoodie">Hoodies</figcaption></figure>
+      <figure class="hv hv-b"><img alt="" id="hv3"><figcaption data-i18n="pMug">Mugs</figcaption></figure>
+      <figure class="hv hv-c"><img alt="" id="hv4"><figcaption data-i18n="pKids">Kids</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- TRUST -->
+  <section class="trust">
+    <div><b>🖨️</b><span data-i18n="trust1">Printed on demand, just for you</span></div>
+    <div><b>📦</b><span data-i18n="trust2">Shipped by TeePublic</span></div>
+    <div><b>🔒</b><span data-i18n="trust3">Secure checkout on TeePublic</span></div>
+    <div><b>🎨</b><span data-i18n="trust4">Original designs by Brinzmo</span></div>
+  </section>
+
+  <!-- SHOP BY PRODUCT -->
+  <section class="section">
+    <div class="section-head"><span class="eyebrow" data-i18n="catEyebrow">SHOP BY PRODUCT</span><h2 data-i18n="catTitle">One design, <em>many ways to wear it.</em></h2></div>
+    <div class="cats" id="cats">
+      <button class="cat" data-product="tee"><img alt="" data-cat-img="tee"><span data-i18n="pTee">T-Shirts</span></button>
+      <button class="cat" data-product="hoodie"><img alt="" data-cat-img="hoodie"><span data-i18n="pHoodie">Hoodies</span></button>
+      <button class="cat" data-product="kids"><img alt="" data-cat-img="kids"><span data-i18n="pKids">Kids</span></button>
+      <button class="cat" data-product="mug"><img alt="" data-cat-img="mug"><span data-i18n="pMug">Mugs</span></button>
+      <button class="cat" data-product="sticker"><img alt="" data-cat-img="sticker"><span data-i18n="pSticker">Stickers</span></button>
+    </div>
+  </section>
+
+  <!-- PROMOS (admin) -->
+  <section class="section promos" id="promos" hidden>
+    <div class="section-head"><span class="eyebrow" data-i18n="promoEyebrow">PROMOTIONS &amp; NEWS</span><h2 data-i18n="promoTitle">Don’t miss <em>this.</em></h2></div>
+    <div class="promo-track" id="promoTrack"></div>
+  </section>
+
+  <!-- NEW DROPS -->
+  <section class="section" id="new">
+    <div class="section-head row-head">
+      <div><span class="eyebrow" data-i18n="newEyebrow">JUST DROPPED</span><h2 data-i18n="newTitle">New <em>designs.</em></h2></div>
+      <a class="link" href="#shop" data-i18n="seeAll">See all designs →</a>
+    </div>
+    <div class="rail" id="newRail"></div>
+  </section>
+
+  <!-- SHOP -->
+  <section class="section shop" id="shop">
+    <div class="section-head"><span class="eyebrow" data-i18n="shopEyebrow">THE COLLECTION</span><h2 data-i18n="shopTitle">Pick a design, <em>choose your product.</em></h2></div>
+    <div class="toolbar">
+      <div class="seg" id="productSwitch" role="tablist">
+        <button class="on" data-product="tee" data-i18n="pTee">T-Shirts</button>
+        <button data-product="hoodie" data-i18n="pHoodie">Hoodies</button>
+        <button data-product="kids" data-i18n="pKids">Kids</button>
+        <button data-product="mug" data-i18n="pMug">Mugs</button>
+        <button data-product="sticker" data-i18n="pSticker">Stickers</button>
+      </div>
+      <div class="filters" id="filters">
+        <button class="chip active" data-filter="all" data-i18n="fAll">All</button>
+        <button class="chip" data-filter="graffiti" data-i18n="fGraffiti">Urban Graffiti</button>
+        <button class="chip" data-filter="cats" data-i18n="fCats">Cats</button>
+        <button class="chip" data-filter="christmas" data-i18n="fChristmas">Christmas</button>
+        <button class="chip" data-filter="rock" data-i18n="fRock">Rock &amp; Retro</button>
+        <button class="chip" data-filter="ink" data-i18n="fInk">Ink &amp; Roses</button>
+        <button class="chip" data-filter="wild" data-i18n="fWild">Wild Ink</button>
+        <button class="chip" data-filter="funny" data-i18n="fFunny">Funny Quotes</button>
+        <button class="chip" data-filter="cosmic" data-i18n="fCosmic">Cosmic Friends</button>
+      </div>
+    </div>
+    <div class="grid" id="designGrid"></div>
+    <div class="more">
+      <a class="btn btn-ghost" id="albumLink" href="#" target="_blank" rel="noopener" hidden data-i18n="fullAlbum">See this album on TeePublic ↗</a>
+      <a class="btn btn-dark" id="storeLink" href="https://www.teepublic.com/user/brinzmo" target="_blank" rel="noopener" data-i18n="fullStore">See the full store on TeePublic ↗</a>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section how">
+    <div class="section-head"><span class="eyebrow" data-i18n="howEyebrow">HOW IT WORKS</span><h2 data-i18n="howTitle">From our art <em>to your door.</em></h2></div>
+    <div class="steps">
+      <div class="step"><i>1</i><h3 data-i18n="s1t">Pick a design</h3><p data-i18n="s1p">Browse the collection and open any design to see it on every product.</p></div>
+      <div class="step"><i>2</i><h3 data-i18n="s2t">Choose product, size &amp; color</h3><p data-i18n="s2p">You complete your order on TeePublic, our print partner, with secure payment.</p></div>
+      <div class="step"><i>3</i><h3 data-i18n="s3t">Printed &amp; delivered</h3><p data-i18n="s3p">Your item is printed on demand and shipped to you by TeePublic.</p></div>
+    </div>
+    <p class="fine" data-i18n="howFine">Prices, sizes, shipping and returns are set by TeePublic and shown on each product page.</p>
+  </section>
+
+  <!-- ABOUT + SOCIAL -->
+  <section class="section about">
+    <div>
+      <span class="eyebrow" data-i18n="aboutEyebrow">ABOUT BRINZMO</span>
+      <h2 data-i18n="aboutTitle">Independent art, <em>made to be worn.</em></h2>
+      <p data-i18n="aboutText">Brinzmo is an independent design studio. Every design is created by us and printed by trusted print-on-demand partners, so each piece is made only when you order it — less waste, more character.</p>
+    </div>
+    <div class="social-card">
+      <h3 data-i18n="stayTitle">Follow new drops</h3>
+      <p data-i18n="stayText">New designs every week. Follow Brinzmo to see them first.</p>
+      <div class="socials"><a href="#" aria-label="Instagram">Instagram</a><a href="#" aria-label="Pinterest">Pinterest</a><a href="#" aria-label="TikTok">TikTok</a></div>
+    </div>
+  </section>
 </main>
-<footer id="contact"><a class="logo footer-logo" href="#"><span class="logo-mark">B</span>brinzmo<span class="dot">.</span></a><p data-i18n="footerText">Discover. Create. Shop.</p><div class="footer-links"><a href="privacy.html" data-i18n="privacy">Privacy</a><a href="terms.html" data-i18n="terms">Terms</a><a href="disclosure.html" data-i18n="disclosure">Partner disclosure</a><a href="mailto:contact@brinzmo.com">contact@brinzmo.com</a></div><small>© <span id="year"></span> Brinzmo. <span data-i18n="rights">All rights reserved.</span></small></footer>
+
+<footer class="footer" id="contact">
+  <a class="logo" href="#top"><span class="logo-mark">B</span>brinzmo<span class="dot">.</span></a>
+  <p data-i18n="footerText">Original designs on tees, hoodies, mugs &amp; more.</p>
+  <div class="footer-links"><a href="privacy.html" data-i18n="privacy">Privacy</a><a href="terms.html" data-i18n="terms">Terms</a><a href="disclosure.html" data-i18n="disclosure">Partner disclosure</a><a href="mailto:contact@brinzmo.com">contact@brinzmo.com</a></div>
+  <small>© <span id="year"></span> Brinzmo. <span data-i18n="rights">All rights reserved.</span></small>
+</footer>
+
+<!-- QUICK VIEW -->
+<div class="qv" id="qv" aria-hidden="true">
+  <div class="qv-box" role="dialog" aria-modal="true" aria-labelledby="qvTitle">
+    <button class="qv-close" id="qvClose" aria-label="Close">✕</button>
+    <div class="qv-media"><img id="qvImg" alt=""><div class="qv-thumbs" id="qvThumbs"></div></div>
+    <div class="qv-info">
+      <span class="eyebrow" id="qvAlbums"></span>
+      <h3 id="qvTitle"></h3>
+      <p class="muted" data-i18n="qvText">Choose your product — you’ll pick size and color on TeePublic.</p>
+      <div class="qv-buy" id="qvBuy"></div>
+      <div class="qv-other" id="qvOther"></div>
+      <p class="fine" data-i18n="qvFine">Secure checkout, printing and shipping by TeePublic.</p>
+    </div>
+  </div>
+</div>
+
 <script src="designs.js"></script>
 <script src="script.js"></script>
-</body></html>
+</body>
+</html>
