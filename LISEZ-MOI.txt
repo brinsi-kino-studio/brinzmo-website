@@ -1,4 +1,4 @@
-BRINZMO — site vitrine + espace admin (version 7, Cloudflare Workers + GitHub)
+BRINZMO — site vitrine + espace admin (version 8, Cloudflare Workers + GitHub)
 ===========================================================================
 
 Votre site est un "Worker" Cloudflare relié au dépôt GitHub
@@ -36,4 +36,4 @@ UTILISATION
             (TeePublic, Redbubble, Spreadshirt, Amazon, Etsy, Lulu, Payhip, autre…).
   Publicités : + Nouvelle publicité > image ou vidéo courte (MP4, max 95 Mo),
             titre, texte, lien et bouton. Affichées dans la section « Promotions ».
-  Les 60 designs déjà en place restent dans designs.js.
+  Designs existants : bouton « Importer les designs du site » (une seule fois) dans l admin.
