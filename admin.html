@@ -112,6 +112,8 @@ textarea{min-height:80px;resize:vertical}
     </div>
     <label>Image du design (PNG, JPG ou WebP)</label>
     <input type="file" id="dFile" accept="image/*">
+    <label for="dImgUrl" style="font-weight:500">… ou collez le lien de l'image (sur TeePublic : clic droit sur l'image du design › « Copier l'adresse de l'image »)</label>
+    <input type="url" id="dImgUrl" placeholder="https://images.teepublic.com/derived/production/designs/…">
     <div class="progress" id="dProg"><i></i></div>
     <div class="preview" id="dPreview"></div>
     <label for="dTitle">Titre</label>
@@ -312,15 +314,35 @@ function openDesign(d) {
   $("#dTitle").value = d ? d.title : ""; $("#dDesc").value = d ? d.description : "";
   $("#dFetchUrl").value = "";
   $("#dSort").value = d ? d.sort : 0; $("#dPub").checked = d ? d.published : true; $("#dFile").value = "";
+  $("#dImgUrl").value = d && /^https?:/i.test(d.image_key) ? d.image_key : "";
   dMedia = { key: d ? d.image_key : "" }; showPreview($("#dPreview"), d ? d.image : "", "image");
   $("#dAlbums").innerHTML = ALBUM_CHOICES.map(([k, n]) => `<label><input type="checkbox" value="${k}" ${d && d.albums.includes(k) ? "checked" : ""}> ${n}</label>`).join("");
   $("#dLinks").innerHTML = ""; (d && d.links.length ? d.links : [{ platform: "TeePublic", url: "" }]).forEach(linkRow);
   $("#designModal").classList.add("open");
 }
 $("#newDesign").onclick = () => openDesign(null);
+function setImageUrl(u) {
+  if (!/^https:\/\//i.test(u)) return toast("Le lien de l'image doit commencer par https://", true);
+  dMedia = { key: u }; showPreview($("#dPreview"), u, "image"); $("#dFile").value = ""; $("#dImgUrl").value = u;
+}
+$("#dImgUrl").onchange = () => { const u = $("#dImgUrl").value.trim(); if (u) setImageUrl(u); };
+function platformOf(u) {
+  const map = [["teepublic.com","TeePublic"],["redbubble.com","Redbubble"],["spreadshirt","Spreadshirt"],["society6.com","Society6"],["zazzle","Zazzle"],["amazon.","Amazon"],["etsy.com","Etsy"],["lulu.com","Lulu"],["payhip.com","Payhip"]];
+  return (map.find(([k]) => u.includes(k)) || [0, "Autre"])[1];
+}
+function fillLink(platform, url) {
+  const rows = [...document.querySelectorAll("#dLinks .link-row")];
+  const row = rows.find(r => r.querySelector("select").value === platform) || rows.find(r => !r.querySelector("input").value.trim());
+  if (row) { row.querySelector("select").value = platform; row.querySelector("input").value = url; } else linkRow({ platform, url });
+}
+function titleFromSlug(u) {
+  const m = u.match(/\/\d+-([a-z0-9-]+)/i); if (!m) return "";
+  return m[1].split("-").filter(Boolean).map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+}
 $("#dFetch").onclick = async () => {
   const url = $("#dFetchUrl").value.trim();
   if (!/^https?:\/\//i.test(url)) return toast("Collez un lien qui commence par https://", true);
+  if (/images\.teepublic\.com\//i.test(url)) { setImageUrl(url); $("#dFetchUrl").value = ""; return toast("Image ajoutée ✔"); }
   $("#dFetch").disabled = true; $("#dFetch").textContent = "…";
   try {
     const m = await api("/api/admin/fetch-meta", { method: "POST", body: { url } });
@@ -333,7 +355,14 @@ $("#dFetch").onclick = async () => {
     if (row) { row.querySelector("select").value = m.platform; row.querySelector("input").value = m.url; }
     else linkRow({ platform: m.platform, url: m.url });
     toast(m.image ? "Informations récupérées ✔" : "Titre récupéré, ajoutez l'image à la main");
-  } catch (err) { toast(err.message, true); }
+  } catch (err) {
+    // The platform blocked the reading: fill what we can from the link itself
+    const clean = url.split("#")[0];
+    fillLink(platformOf(clean), clean);
+    if (!$("#dTitle").value.trim()) $("#dTitle").value = titleFromSlug(clean);
+    toast("Lien et titre ajoutés. Collez maintenant le lien de l'image (clic droit › Copier l'adresse de l'image).");
+    $("#dImgUrl").focus();
+  }
   $("#dFetch").disabled = false; $("#dFetch").textContent = "Récupérer";
 };
 $("#dFile").onchange = async e => {

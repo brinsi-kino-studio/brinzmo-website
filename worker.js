@@ -210,7 +210,7 @@ async function handleApi(request, env, url) {
     };
     let title = meta("og:title") || meta("twitter:title") || decodeEntities((html.match(/<title[^>]*>([^<]+)<\/title>/i) || [])[1] || "");
     title = title.replace(/\s*[|–-]\s*(TeePublic|Redbubble|Spreadshirt|Society6|Zazzle|Amazon\.?\w*|Etsy).*$/i, "")
-                 .replace(/\s+(T-Shirt|Tee|Shirt)$/i, "").trim();
+                 .replace(/\s+by\s+[\w.-]+$/i, "").replace(/\s+(T-Shirt|Tee|Shirt)$/i, "").trim();
     let image = meta("og:image") || meta("twitter:image") || "";
     if (image && image.startsWith("//")) image = "https:" + image;
     if (image && !/^https?:\/\//i.test(image)) { try { image = new URL(image, target).toString(); } catch { image = ""; } }
