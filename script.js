@@ -12,7 +12,8 @@ const translations = { fr: {
   promoEyebrow: "PROMOTIONS &amp; NOUVEAUTÉS", promoTitle: "À ne pas <em>manquer.</em>",
   newEyebrow: "TOUT JUSTE SORTIS", newTitle: "Nouveaux <em>designs.</em>", seeAll: "Voir tous les designs →",
   shopEyebrow: "LA COLLECTION", shopTitle: "Choisissez un design, <em>puis votre produit.</em>",
-  fAll: "Tout", fGraffiti: "Graffiti urbain", fCats: "Chats", fChristmas: "Noël", fRock: "Rock &amp; rétro", fInk: "Encre &amp; roses",
+  fAll: "Tout", fTattoo: "Tattoo",
+  bestEyebrow: "LES PLUS AIMÉS", bestTitle: "Meilleures <em>ventes.</em>", fGraffiti: "Graffiti urbain", fCats: "Chats", fChristmas: "Noël", fRock: "Rock &amp; rétro", fInk: "Encre &amp; roses",
   fWild: "Encre sauvage", fFunny: "Phrases drôles", fCosmic: "Amis cosmiques",
   fullAlbum: "Voir cet album sur TeePublic ↗", fullStore: "Voir toute la boutique TeePublic ↗",
   howEyebrow: "COMMENT ÇA MARCHE", howTitle: "De notre art <em>à votre porte.</em>",
@@ -25,9 +26,9 @@ const translations = { fr: {
   stayTitle: "Suivez les nouveautés", stayText: "De nouveaux designs chaque semaine. Suivez Brinzmo pour les voir en premier.",
   footerText: "Des designs originaux sur t-shirts, sweats, mugs et plus.", privacy: "Confidentialité", terms: "Conditions", disclosure: "Partenaires", rights: "Tous droits réservés.",
   qvText: "Choisissez votre produit — taille et couleur se choisissent sur TeePublic.", qvFine: "Paiement, impression et livraison sécurisés par TeePublic.",
-  view: "Voir", buyOn: "Acheter", newBadge: "Nouveau", availOn: "Dispo en t-shirt, sweat, enfant, mug, sticker", otherShops: "Aussi sur :"
+  bestBadge: "Best-seller", view: "Voir", buyOn: "Acheter", newBadge: "Nouveau", availOn: "Dispo en t-shirt, sweat, enfant, mug, sticker", otherShops: "Aussi sur :"
 }};
-const UI_EN = { view: "View", buyOn: "Buy", newBadge: "New", availOn: "On tees, hoodies, kids, mugs & stickers", otherShops: "Also on:" };
+const UI_EN = { bestBadge: "Best-seller", view: "View", buyOn: "Buy", newBadge: "New", availOn: "On tees, hoodies, kids, mugs & stickers", otherShops: "Also on:" };
 
 let lang = "en";
 const toggle = document.getElementById("langToggle");
@@ -94,7 +95,7 @@ function esc(v) { return String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;
 const FALLBACK = "this.onerror=null;this.src=this.dataset.fb||'favicon.svg'";
 
 // ---------- data ----------
-const ALBUM_NAMES = { graffiti: "Urban Graffiti", christmas: "Christmas", rock: "Rock & Retro", cats: "Cats", ink: "Ink & Roses", wild: "Wild Ink", funny: "Funny Quotes", cosmic: "Cosmic Friends" };
+const ALBUM_NAMES = { best: "Best-seller", tattoo: "Tattoo", graffiti: "Urban Graffiti", christmas: "Christmas", rock: "Rock & Retro", cats: "Cats", ink: "Ink & Roses", wild: "Wild Ink", funny: "Funny Quotes", cosmic: "Cosmic Friends" };
 let all = [];
 let product = "tee", filter = "all";
 function fromStatic() {
@@ -108,7 +109,7 @@ function card(d, i, opts = {}) {
   const isNew = opts.newBadge;
   return `<article class="card" data-tags="${esc((d.albums || []).join(" "))}">
     <button class="card-img" data-open="${i}" aria-label="${esc(d.title)}">
-      ${isNew ? `<span class="badge">${esc(t("newBadge"))}</span>` : ""}
+      ${isNew ? `<span class="badge">${esc(t("newBadge"))}</span>` : ""}${opts.best ? `<span class="badge best-badge">★ ${esc(t("bestBadge"))}</span>` : ""}
       <img src="${esc(img)}" data-fb="${esc(alt)}" alt="${esc(d.title)} — ${esc(pName(product))}" loading="lazy" onerror="${FALLBACK}">
       ${d.base && product !== "sticker" ? `<img class="alt" src="${esc(alt)}" alt="" loading="lazy" onerror="this.remove()">` : ""}
     </button>
@@ -122,15 +123,57 @@ function card(d, i, opts = {}) {
     </div>
   </article>`;
 }
+function tpId(d) {
+  const m = (d.slug || "").match(/^(\d+)/) || (d.base || "").match(/^(\d+)/);
+  return m ? Number(m[1]) : null;
+}
+function matches(d, f) {
+  const a = d.albums || [];
+  if (f === "all") return true;
+  if (f === "tattoo") return a.includes("ink") || a.includes("wild") || a.includes("tattoo");
+  return a.includes(f);
+}
+// ---------- automatic descriptions (FR / EN) when the admin field is empty ----------
+const DESC = {
+  tattoo:   { en: "Neo-traditional tattoo art — bold lines, gold and roses — printed on soft everyday products.", fr: "Art tatouage néo-traditionnel — traits forts, or et roses — imprimé sur des produits doux du quotidien." },
+  christmas:{ en: "A rock'n'roll Christmas design — perfect as a gift or for the holiday party.", fr: "Un design de Noël rock'n'roll — parfait en cadeau ou pour les fêtes." },
+  graffiti: { en: "Street-art and graffiti style, spray-paint drips and urban attitude.", fr: "Style street-art et graffiti, coulures de bombe et attitude urbaine." },
+  rock:     { en: "Retro rock & music vibes for people who play it loud.", fr: "Ambiance rock rétro et musique, pour ceux qui montent le son." },
+  funny:    { en: "A funny quote to make people smile — a great gift idea.", fr: "Une phrase drôle qui fait sourire — une super idée cadeau." },
+  cosmic:   { en: "Cute cosmic friends for little and big dreamers.", fr: "D'adorables amis cosmiques pour petits et grands rêveurs." },
+  cats:     { en: "Made for cat lovers — original Brinzmo cat art.", fr: "Pour les amoureux des chats — un dessin original Brinzmo." },
+};
+function autoDesc(d) {
+  const a = d.albums || [];
+  const key = matches(d, "tattoo") ? "tattoo" : ["christmas", "graffiti", "rock", "funny", "cosmic", "cats"].find(k => a.includes(k));
+  const base = key ? DESC[key][lang] : "";
+  const tail = lang === "fr" ? " Disponible en t-shirt, sweat, t-shirt enfant, mug et sticker." : " Available on tees, hoodies, kids tees, mugs and stickers.";
+  return base + (d.base ? tail : "");
+}
+
 function renderGrid() {
   document.body.classList.forEach(c => c.startsWith("p-") && document.body.classList.remove(c));
   document.body.classList.add("p-" + product);
-  const list = all.map((d, i) => ({ d, i })).filter(({ d }) => filter === "all" || (d.albums || []).includes(filter));
+  const list = all.map((d, i) => ({ d, i })).filter(({ d }) => matches(d, filter));
   grid.innerHTML = list.length ? list.map(({ d, i }) => card(d, i)).join("") : `<div class="empty">—</div>`;
 }
 function renderNew() {
   const rail = document.getElementById("newRail");
   rail.innerHTML = all.slice(0, 8).map((d, i) => card(d, i, { newBadge: true })).join("");
+}
+function bestList() {
+  const flagged = all.map((d, i) => ({ d, i })).filter(({ d }) => (d.albums || []).includes("best"));
+  if (flagged.length) return flagged;
+  const ids = typeof BESTSELLERS !== "undefined" ? BESTSELLERS : [];
+  const out = [];
+  ids.forEach(id => { const i = all.findIndex(d => tpId(d) === id); if (i >= 0) out.push({ d: all[i], i }); });
+  return out;
+}
+function renderBest() {
+  const rail = document.getElementById("bestRail"), sec = document.getElementById("best");
+  const list = bestList();
+  sec.hidden = !list.length;
+  rail.innerHTML = list.map(({ d, i }) => card(d, i, { best: true })).join("");
 }
 function renderHero() {
   const withBase = all.filter(d => d.base);
@@ -143,26 +186,30 @@ function renderHero() {
     el.onerror = function () { this.onerror = null; this.src = this.dataset.fb; };
   });
 }
-function renderAll() { renderHero(); renderNew(); renderGrid(); }
+function renderAll() { renderHero(); renderBest(); renderNew(); renderGrid(); }
 
 function setProduct(p, scroll) {
   product = p;
   document.querySelectorAll("#productSwitch button").forEach(b => b.classList.toggle("on", b.dataset.product === p));
-  renderGrid(); renderNew();
+  renderGrid(); renderNew(); renderBest();
   if (scroll) document.getElementById("shop").scrollIntoView({ behavior: "smooth" });
 }
 document.getElementById("productSwitch").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setProduct(b.dataset.product); });
 document.getElementById("cats").addEventListener("click", e => { const b = e.target.closest(".cat"); if (b) setProduct(b.dataset.product, true); });
 document.querySelectorAll("[data-product-link]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); nav.classList.remove("open"); setProduct(a.dataset.productLink, true); }));
-document.getElementById("filters").addEventListener("click", e => {
-  const b = e.target.closest(".chip"); if (!b) return;
-  document.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c === b));
-  filter = b.dataset.filter;
+function setFilter(f) {
+  filter = f;
+  document.querySelectorAll("#filters .chip").forEach(c => c.classList.toggle("active", c.dataset.filter === f));
   const albumLink = document.getElementById("albumLink");
   const albums = typeof ALBUMS !== "undefined" ? ALBUMS : {};
   albumLink.hidden = filter === "all" || !albums[filter];
   if (albums[filter]) albumLink.href = albums[filter];
   renderGrid();
+}
+document.getElementById("filters").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  setFilter(b.dataset.filter);
+  try { history.replaceState(null, "", b.dataset.filter === "all" ? location.pathname : "#" + b.dataset.filter); } catch (err) {}
 });
 
 // ---------- quick view ----------
@@ -170,6 +217,7 @@ const qv = document.getElementById("qv");
 function openQV(i) {
   const d = all[i]; if (!d) return;
   document.getElementById("qvTitle").textContent = d.title;
+  document.getElementById("qvDesc").textContent = (d.description || "").trim() || autoDesc(d);
   document.getElementById("qvAlbums").textContent = (d.albums || []).map(a => ALBUM_NAMES[a] || a).join(" · ").toUpperCase();
   const keys = d.base ? Object.keys(PRODUCTS) : [];
   const img = document.getElementById("qvImg"), media = img.parentElement;
@@ -220,8 +268,25 @@ try { saved = localStorage.getItem("brinzmo-lang") || "en"; } catch (e) {}
 applyLang(saved);
 document.getElementById("year").textContent = new Date().getFullYear();
 
+// ---------- direct links: brinzmo.com/#tattoo, #xmas, #cats, #best, #design-102573536 ----------
+const HASH_ALIAS = { xmas: "christmas", noel: "christmas", tatouage: "tattoo", chats: "cats" };
+function route() {
+  const h = decodeURIComponent((location.hash || "").slice(1)).toLowerCase();
+  if (!h) return;
+  const dm = h.match(/^design-(\d+)$/);
+  if (dm) { const i = all.findIndex(d => tpId(d) === Number(dm[1])); if (i >= 0) openQV(i); return; }
+  if (h === "best" || h === "new" || h === "shop") return;
+  const f = HASH_ALIAS[h] || h;
+  if (document.querySelector(`#filters .chip[data-filter="${f}"]`)) {
+    setFilter(f);
+    setTimeout(() => document.getElementById("shop").scrollIntoView({ behavior: "smooth" }), 60);
+  }
+}
+window.addEventListener("hashchange", route);
+
 all = fromStatic().map(enrich);
 renderAll();
+route();
 if (location.protocol.startsWith("http")) {
   fetch("/api/public").then(r => r.ok ? r.json() : null).then(data => {
     if (!data) return;
@@ -230,5 +295,6 @@ if (location.protocol.startsWith("http")) {
     else if (extra.length) all = extra.concat(all);
     renderAll();
     renderAds(data.ads);
+    if (/^#design-/.test(location.hash) && !qv.classList.contains("open")) route();
   }).catch(() => {});
 }

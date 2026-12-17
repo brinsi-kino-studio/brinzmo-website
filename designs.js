@@ -75,3 +75,7 @@ const DESIGNS = [
   ["102635656-mystical-black-cat-with-golden-crescent-moon-and-r", "102635656_0/1795817359/i_p:c_191919,s_313,q_90.jpg", "Mystical Cat & Crescent Moon", ["ink", "cats"]],
   ["102634062-traditional-tattoo-anchor-with-red-rose-and-pierce", "102634062_0/1795813662/i_p:c_191919,s_313,q_90.jpg", "Anchor, Rose & Pierced Heart", ["ink"]],
 ];
+
+// Best-sellers shown at the top of the home page (TeePublic design numbers, in order).
+// If you tick "Best-seller" on designs in the admin, those are used instead.
+const BESTSELLERS = [102573536, 103592574, 102635656, 102636427, 102636263, 102635902, 102636097, 102634720, 103499913, 102688697, 102735857];

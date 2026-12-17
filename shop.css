@@ -157,3 +157,12 @@ em{font-style:normal;color:var(--orange)}
 .trust b{filter:saturate(1.1)}
 .announce{background:linear-gradient(90deg,var(--ink),#063a8c)}
 .footer .logo img{height:54px}
+
+/* best-sellers, tattoo chip, descriptions */
+.best{background:linear-gradient(180deg,#fff7ec 0%,var(--cream) 100%);border-radius:28px}
+.rail-best .card{flex:0 0 270px}
+.badge.best-badge{background:var(--orange)}
+.chip.chip-hot{border-color:var(--orange);color:#b35f00}
+.chip.chip-hot.active{background:var(--orange);border-color:var(--orange);color:#fff}
+.qv-desc{margin:6px 0 10px;line-height:1.55;color:#334}
+.qv-desc:empty{display:none}

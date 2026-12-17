@@ -80,6 +80,15 @@
     </div>
   </section>
 
+  <!-- BEST-SELLERS -->
+  <section class="section best" id="best">
+    <div class="section-head row-head">
+      <div><span class="eyebrow" data-i18n="bestEyebrow">MOST LOVED</span><h2 data-i18n="bestTitle">Best-<em>sellers.</em></h2></div>
+      <a class="link" href="#shop" data-i18n="seeAll">See all designs →</a>
+    </div>
+    <div class="rail rail-best" id="bestRail"></div>
+  </section>
+
   <!-- PROMOS (admin) -->
   <section class="section promos" id="promos" hidden>
     <div class="section-head"><span class="eyebrow" data-i18n="promoEyebrow">PROMOTIONS &amp; NEWS</span><h2 data-i18n="promoTitle">Don’t miss <em>this.</em></h2></div>
@@ -108,6 +117,7 @@
       </div>
       <div class="filters" id="filters">
         <button class="chip active" data-filter="all" data-i18n="fAll">All</button>
+        <button class="chip chip-hot" data-filter="tattoo" data-i18n="fTattoo">Tattoo</button>
         <button class="chip" data-filter="graffiti" data-i18n="fGraffiti">Urban Graffiti</button>
         <button class="chip" data-filter="cats" data-i18n="fCats">Cats</button>
         <button class="chip" data-filter="christmas" data-i18n="fChristmas">Christmas</button>
@@ -146,7 +156,7 @@
     <div class="social-card">
       <h3 data-i18n="stayTitle">Follow new drops</h3>
       <p data-i18n="stayText">New designs every week. Follow Brinzmo to see them first.</p>
-      <div class="socials"><a href="#" aria-label="Instagram">Instagram</a><a href="#" aria-label="Pinterest">Pinterest</a><a href="#" aria-label="TikTok">TikTok</a></div>
+      <div class="socials"><a href="https://www.instagram.com/brinzmo/" target="_blank" rel="noopener" aria-label="Instagram">Instagram @brinzmo ↗</a></div>
     </div>
   </section>
 </main>
@@ -154,7 +164,7 @@
 <footer class="footer" id="contact">
   <a class="logo" href="#top"><img src="logo-icon.png" alt="" width="50" height="42"><span>BRINZMO</span></a>
   <p data-i18n="footerText">Original designs on tees, hoodies, mugs &amp; more.</p>
-  <div class="footer-links"><a href="privacy.html" data-i18n="privacy">Privacy</a><a href="terms.html" data-i18n="terms">Terms</a><a href="disclosure.html" data-i18n="disclosure">Partner disclosure</a><a href="mailto:contact@brinzmo.com">contact@brinzmo.com</a></div>
+  <div class="footer-links"><a href="privacy.html" data-i18n="privacy">Privacy</a><a href="terms.html" data-i18n="terms">Terms</a><a href="disclosure.html" data-i18n="disclosure">Partner disclosure</a><a href="https://www.instagram.com/brinzmo/" target="_blank" rel="noopener">Instagram</a><a href="mailto:contact@brinzmo.com">contact@brinzmo.com</a></div>
   <small>© <span id="year"></span> Brinzmo. <span data-i18n="rights">All rights reserved.</span></small>
 </footer>
 
@@ -166,6 +176,7 @@
     <div class="qv-info">
       <span class="eyebrow" id="qvAlbums"></span>
       <h3 id="qvTitle"></h3>
+      <p class="qv-desc" id="qvDesc"></p>
       <p class="muted" data-i18n="qvText">Choose your product — you’ll pick size and color on TeePublic.</p>
       <div class="qv-buy" id="qvBuy"></div>
       <div class="qv-other" id="qvOther"></div>
